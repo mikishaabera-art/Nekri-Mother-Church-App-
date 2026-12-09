@@ -265,5 +265,24 @@ window.addEventListener('DOMContentLoaded', function() {
   setLanguage(savedLanguage);
 });
 </script>
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCcjr3UJihQpd0zcXuqGRcq6SmY1ngs33o",
+  authDomain: "nekri-mother-church-app.firebaseapp.com",
+  projectId: "nekri-mother-church-app",
+  storageBucket: "nekri-mother-church-app.firebasestorage.app",
+  messagingSenderId: "608977582255",
+  appId: "1:608977582255:web:85c460fbce8a2baada3c5a",
+  measurementId: "G-0NFJZXVTYE"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+console.log("Firebase Connected!");
+</script>
 </body>
 </html>
