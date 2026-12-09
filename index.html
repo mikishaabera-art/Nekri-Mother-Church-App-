@@ -3,46 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ነክሪ እናት ቃል ሕይወት ቤተክርስቲያን</title>
+<title>ነክሪ እናት ቃል ሕይወት</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f8f5;color:#24352b}
-header{background:#124d32;color:white;text-align:center;padding:28px 15px}
-header h1{font-size:25px;margin:5px}
-header p{line-height:1.8}
-nav{display:flex;flex-wrap:wrap;justify-content:center;background:#e5efe7;padding:10px;gap:8px}
-nav button{border:0;padding:11px 14px;border-radius:8px;background:#124d32;color:white;font-size:14px}
-main{max-width:850px;margin:auto;padding:16px}
-section{background:white;padding:20px;margin:15px 0;border-radius:12px;box-shadow:0 2px 8px #0001}
+body{margin:0;font-family:Arial,sans-serif;background:#f6f8f5;color:#26372c}
+header{background:#124d32;color:white;text-align:center;padding:30px 15px 25px}
+header h1{font-size:24px;line-height:1.7;margin:10px 35px}
+header p{line-height:1.9}
+.menu-button{position:absolute;left:15px;top:15px;background:#fff;color:#124d32;border:0;border-radius:7px;font-size:25px;padding:5px 12px;cursor:pointer}
+.menu{display:none;position:absolute;left:12px;top:65px;background:white;width:230px;border-radius:10px;box-shadow:0 5px 20px #0003;z-index:10;overflow:hidden}
+.menu a{display:block;text-decoration:none;color:#124d32;padding:15px;border-bottom:1px solid #eee;font-size:16px}
+.menu a:hover{background:#e5efe7}
+main{max-width:850px;margin:auto;padding:15px}
+section{background:white;padding:22px;margin:15px 0;border-radius:13px;box-shadow:0 3px 12px #0000000d}
 h2{color:#124d32}
-p{line-height:1.9}
-input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #bbb;border-radius:7px;font-size:16px}
-.action{display:inline-block;background:#187346;color:white;text-decoration:none;padding:12px 18px;border-radius:8px;border:0}
-footer{text-align:center;background:#124d32;color:white;padding:22px;line-height:2}
+p{line-height:2}
+.action{display:inline-block;background:#176c43;color:white;text-decoration:none;padding:12px 18px;border:0;border-radius:8px;margin:5px 0;cursor:pointer}
+input,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
 .hidden{display:none}
+footer{background:#124d32;color:white;text-align:center;padding:25px 12px;line-height:2}
 </style>
 </head>
 <body>
 
 <header>
+<button class="menu-button" onclick="toggleMenu()" aria-label="Menu">☰</button>
+<div class="menu" id="menu">
+<a href="#" onclick="show('home')">🏠 ዋና ገጽ</a>
+<a href="#" onclick="show('about')">⛪ ስለ ቤተክርስቲያን</a>
+<a href="#" onclick="show('history')">📖 የቤተክርስቲያን ታሪክ</a>
+<a href="#" onclick="show('worship')">🎵 የአምልኮ ፕሮግራም</a>
+<a href="#" onclick="show('prayer')">🙏 የጸሎት ጥያቄ</a>
+<a href="#" onclick="show('contact')">📍 አድራሻ</a>
+</div>
 <h1>ነክሪ እናት ቃል ሕይወት ቤተክርስቲያን</h1>
 <p>ቃልህ ለእግሬ መብራት፣ ለመንገዴም ብርሃን ነው።<br>መዝሙር 119፥105</p>
 <p>በእምነት እንደግፋለን፤ በፍቅር እንቀበላለን።</p>
 </header>
 
-<nav>
-<button onclick="show('home')">ዋና ገጽ</button>
-<button onclick="show('about')">ስለ ቤተክርስቲያን</button>
-<button onclick="show('history')">ታሪክ</button>
-<button onclick="show('worship')">አምልኮ</button>
-<button onclick="show('prayer')">የጸሎት ጥያቄ</button>
-<button onclick="show('contact')">አድራሻ</button>
-</nav>
-
 <main>
 <section id="home">
 <h2>እንኳን ወደ ቤተክርስቲያናችን በደህና መጡ!</h2>
 <p>ይህ የነክሪ እናት ቃል ሕይወት ቤተክርስቲያን የመረጃና የኅብረት መድረክ ነው። የእግዚአብሔርን ቃል ለመማር፣ በእምነት ለመጽናትና በፍቅር ለመኖር አብረን እንጓዝ።</p>
+<a class="action" href="https://m.facebook.com/profile.php?id=61595532850351" target="_blank">Facebook Page ይጎብኙ</a>
 </section>
 
 <section id="about" class="hidden">
@@ -53,32 +56,28 @@ footer{text-align:center;background:#124d32;color:white;padding:22px;line-height
 <section id="history" class="hidden">
 <h2>የቤተክርስቲያን ታሪክ</h2>
 <p>ቤተክርስቲያናችን በ1954 ዓ.ም. በ8 አባላት ተመስርታለች። በመጀመሪያ በሳር ቤት ውስጥ አምልኮ ትፈጽም ነበር። በችግርና በስደት ዘመንም አንዳንድ አማኞች ጸሎታቸውን ቀጥለዋል። ከደርግ ውድቀት በኋላ በ1983 ዓ.ም. እንደገና ተቋቁማለች።</p>
-<p>የእምነት፣ የጸሎት፣ የጽናትና የመልሶ መቋቋም ታሪክ።</p>
 </section>
 
 <section id="worship" class="hidden">
 <h2>የአምልኮ ፕሮግራም</h2>
 <p>የእሁድ አምልኮ፦ ከጠዋቱ 2:00 እስከ 5:00</p>
-<p>በጋራ ለመጸለይ፣ ለማምለክና የእግዚአብሔርን ቃል ለመስማት በደህና ይምጡ።</p>
-<a class="action" href="https://youtube.com/@nekrimotherwordlifechurch" target="_blank">የYouTube ቻናላችንን ይመልከቱ</a>
+<a class="action" href="https://youtube.com/@nekrimotherwordlifechurch" target="_blank">YouTube ቻናላችንን ይመልከቱ</a>
 </section>
 
 <section id="prayer" class="hidden">
-<h2>የጸሎት ጥያቄ ያቅርቡ</h2>
-<p>ስምዎንና የጸሎት ጥያቄዎን ይጻፉ። በMessenger በኩል ለቤተክርስቲያኑ መላክ ይችላሉ።</p>
+<h2>🙏 የጸሎት ጥያቄ ያቅርቡ</h2>
+<p>ስምዎንና የጸሎት ጥያቄዎን ይጻፉ።</p>
 <form onsubmit="sendPrayer(event)">
-<input id="name" type="text" placeholder="ሙሉ ስምዎ" required>
-<textarea id="request" rows="5" placeholder="የጸሎት ጥያቄዎን እዚህ ይጻፉ..." required></textarea>
+<input id="name" placeholder="ሙሉ ስምዎ" required>
+<textarea id="request" rows="5" placeholder="የጸሎት ጥያቄዎን ይጻፉ..." required></textarea>
 <button class="action" type="submit">በMessenger ላክ</button>
 </form>
 </section>
 
 <section id="contact" class="hidden">
-<h2>አድራሻችን</h2>
+<h2>📍 አድራሻችን</h2>
 <p>ዳውሮ ዞን፣ ማሪ፣ ማንሳ ወረዳ፣ ነክሪ ቀበሌ</p>
 <p>ከነክሪ ቴሌ ኔትወርክ 100 ሜትር ወረድ ብሎ</p>
-<a class="action" href="https://m.facebook.com/profile.php?id=61595532850351" target="_blank">Facebook Page</a>
-<br><br>
 <a class="action" href="https://m.me/61595532850351" target="_blank">Messenger</a>
 </section>
 </main>
@@ -89,9 +88,14 @@ footer{text-align:center;background:#124d32;color:white;padding:22px;line-height
 </footer>
 
 <script>
+function toggleMenu(){
+let menu=document.getElementById('menu');
+menu.style.display=menu.style.display==='block'?'none':'block';
+}
 function show(id){
 document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
 document.getElementById(id).classList.remove('hidden');
+document.getElementById('menu').style.display='none';
 window.scrollTo(0,0);
 }
 function sendPrayer(e){
