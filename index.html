@@ -158,13 +158,30 @@ data-en="🙏 God is with us every day.">
 </section>
 
 <section id="prayer" class="hidden">
-<h2>🙏 የጸሎት ጥያቄ ያቅርቡ</h2>
-<p>ስምዎንና የጸሎት ጥያቄዎን ይጻፉ።</p>
-<form onsubmit="sendPrayer(event)">
-<input id="name" placeholder="ሙሉ ስምዎ" required>
-<textarea id="request" rows="5" placeholder="የጸሎት ጥያቄዎን ይጻፉ..." required></textarea>
-<button class="action" type="submit">በMessenger ላክ</button>
-</form>
+  <h2 data-am="🙏 የጸሎት ጥያቄ ያቅርቡ"
+      data-en="🙏 Submit a Prayer Request">🙏 የጸሎት ጥያቄ ያቅርቡ</h2>
+
+  <p data-am="ስምዎንና የጸሎት ጥያቄዎን ይጻፉ።"
+     data-en="Please enter your name and prayer request.">ስምዎንና የጸሎት ጥያቄዎን ይጻፉ።</p>
+
+  <form onsubmit="sendPrayer(event)">
+    <input id="name"
+           placeholder="ሙሉ ስምዎ"
+           data-am-placeholder="ሙሉ ስምዎ"
+           data-en-placeholder="Your full name"
+           required>
+
+    <textarea id="request"
+              rows="5"
+              placeholder="የጸሎት ጥያቄዎን ይጻፉ..."
+              data-am-placeholder="የጸሎት ጥያቄዎን ይጻፉ..."
+              data-en-placeholder="Write your prayer request..."
+              required></textarea>
+
+    <button class="action" type="submit"
+            data-am="በMessenger ላክ"
+            data-en="Send via Messenger">በMessenger ላክ</button>
+  </form>
 </section>
 
 <section id="contact" class="hidden">
