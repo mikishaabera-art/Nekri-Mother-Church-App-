@@ -135,6 +135,13 @@ let request=document.getElementById('request').value.trim();
 let message='የጸሎት ጥያቄ\nስም: '+name+'\nጥያቄ: '+request;
 window.open('https://m.me/61595532850351?ref='+encodeURIComponent(message),'_blank');
 }
+  function setLanguage(lang) {
+  if (lang === 'en') {
+    alert('English language selected. Full translation is coming soon!');
+  } else {
+    alert('የአማርኛ ቋንቋ ተመርጧል።');
+  }
+}
 </script>
 </body>
 </html>
