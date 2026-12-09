@@ -287,7 +287,13 @@ window.addEventListener('DOMContentLoaded', function() {
 </script>
   <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import { getAuth } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCcjr3UJihQpd0zcXuqGRcq6SmY1ngs33o",
@@ -301,6 +307,41 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+    window.registerMember = async function() {
+  const email = document.getElementById("registerEmail").value.trim();
+  const password = document.getElementById("registerPassword").value;
+  const message = document.getElementById("authMessage");
+
+  try {
+    await createUserWithEmailAndPassword(auth, email, password);
+    message.textContent = "በተሳካ ሁኔታ ተመዝግበዋል!";
+  } catch (error) {
+    message.textContent = "ስህተት፦ " + error.message;
+  }
+};
+
+window.loginMember = async function() {
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  const message = document.getElementById("authMessage");
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    message.textContent = "በተሳካ ሁኔታ ገብተዋል!";
+  } catch (error) {
+    message.textContent = "ስህተት፦ " + error.message;
+  }
+};
+
+window.logoutMember = async function() {
+  try {
+    await signOut(auth);
+    document.getElementById("authMessage").textContent =
+      "ከመለያዎ ወጥተዋል።";
+  } catch (error) {
+    document.getElementById("authMessage").textContent = error.message;
+  }
+};
 
 console.log("Firebase Connected!");
 </script>
