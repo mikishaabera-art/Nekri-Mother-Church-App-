@@ -1,12 +1,106 @@
 <!DOCTYPE html>
-<html>
+<html lang="am">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nekri Mother Church App</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ነክሪ እናት ቃል ሕይወት ቤተክርስቲያን</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f8f5;color:#24352b}
+header{background:#124d32;color:white;text-align:center;padding:28px 15px}
+header h1{font-size:25px;margin:5px}
+header p{line-height:1.8}
+nav{display:flex;flex-wrap:wrap;justify-content:center;background:#e5efe7;padding:10px;gap:8px}
+nav button{border:0;padding:11px 14px;border-radius:8px;background:#124d32;color:white;font-size:14px}
+main{max-width:850px;margin:auto;padding:16px}
+section{background:white;padding:20px;margin:15px 0;border-radius:12px;box-shadow:0 2px 8px #0001}
+h2{color:#124d32}
+p{line-height:1.9}
+input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #bbb;border-radius:7px;font-size:16px}
+.action{display:inline-block;background:#187346;color:white;text-decoration:none;padding:12px 18px;border-radius:8px;border:0}
+footer{text-align:center;background:#124d32;color:white;padding:22px;line-height:2}
+.hidden{display:none}
+</style>
 </head>
 <body>
-  <h1>ነክሪ እናት ቃል ሕይወት ቤተክርስቲያን</h1>
-  <p>እንኳን ወደ ቤተክርስቲያናችን መተግበሪያ በደህና መጡ!</p>
+
+<header>
+<h1>ነክሪ እናት ቃል ሕይወት ቤተክርስቲያን</h1>
+<p>ቃልህ ለእግሬ መብራት፣ ለመንገዴም ብርሃን ነው።<br>መዝሙር 119፥105</p>
+<p>በእምነት እንደግፋለን፤ በፍቅር እንቀበላለን።</p>
+</header>
+
+<nav>
+<button onclick="show('home')">ዋና ገጽ</button>
+<button onclick="show('about')">ስለ ቤተክርስቲያን</button>
+<button onclick="show('history')">ታሪክ</button>
+<button onclick="show('worship')">አምልኮ</button>
+<button onclick="show('prayer')">የጸሎት ጥያቄ</button>
+<button onclick="show('contact')">አድራሻ</button>
+</nav>
+
+<main>
+<section id="home">
+<h2>እንኳን ወደ ቤተክርስቲያናችን በደህና መጡ!</h2>
+<p>ይህ የነክሪ እናት ቃል ሕይወት ቤተክርስቲያን የመረጃና የኅብረት መድረክ ነው። የእግዚአብሔርን ቃል ለመማር፣ በእምነት ለመጽናትና በፍቅር ለመኖር አብረን እንጓዝ።</p>
+</section>
+
+<section id="about" class="hidden">
+<h2>ስለ ቤተክርስቲያናችን</h2>
+<p>ነክሪ እናት ቃል ሕይወት ቤተክርስቲያን የእግዚአብሔርን ቃል በማስተማር፣ አማኞችን በእምነት በማጽናትና ማኅበረሰቡን በፍቅር በማገልገል ትሰራለች።</p>
+</section>
+
+<section id="history" class="hidden">
+<h2>የቤተክርስቲያን ታሪክ</h2>
+<p>ቤተክርስቲያናችን በ1954 ዓ.ም. በ8 አባላት ተመስርታለች። በመጀመሪያ በሳር ቤት ውስጥ አምልኮ ትፈጽም ነበር። በችግርና በስደት ዘመንም አንዳንድ አማኞች ጸሎታቸውን ቀጥለዋል። ከደርግ ውድቀት በኋላ በ1983 ዓ.ም. እንደገና ተቋቁማለች።</p>
+<p>የእምነት፣ የጸሎት፣ የጽናትና የመልሶ መቋቋም ታሪክ።</p>
+</section>
+
+<section id="worship" class="hidden">
+<h2>የአምልኮ ፕሮግራም</h2>
+<p>የእሁድ አምልኮ፦ ከጠዋቱ 2:00 እስከ 5:00</p>
+<p>በጋራ ለመጸለይ፣ ለማምለክና የእግዚአብሔርን ቃል ለመስማት በደህና ይምጡ።</p>
+<a class="action" href="https://youtube.com/@nekrimotherwordlifechurch" target="_blank">የYouTube ቻናላችንን ይመልከቱ</a>
+</section>
+
+<section id="prayer" class="hidden">
+<h2>የጸሎት ጥያቄ ያቅርቡ</h2>
+<p>ስምዎንና የጸሎት ጥያቄዎን ይጻፉ። በMessenger በኩል ለቤተክርስቲያኑ መላክ ይችላሉ።</p>
+<form onsubmit="sendPrayer(event)">
+<input id="name" type="text" placeholder="ሙሉ ስምዎ" required>
+<textarea id="request" rows="5" placeholder="የጸሎት ጥያቄዎን እዚህ ይጻፉ..." required></textarea>
+<button class="action" type="submit">በMessenger ላክ</button>
+</form>
+</section>
+
+<section id="contact" class="hidden">
+<h2>አድራሻችን</h2>
+<p>ዳውሮ ዞን፣ ማሪ፣ ማንሳ ወረዳ፣ ነክሪ ቀበሌ</p>
+<p>ከነክሪ ቴሌ ኔትወርክ 100 ሜትር ወረድ ብሎ</p>
+<a class="action" href="https://m.facebook.com/profile.php?id=61595532850351" target="_blank">Facebook Page</a>
+<br><br>
+<a class="action" href="https://m.me/61595532850351" target="_blank">Messenger</a>
+</section>
+</main>
+
+<footer>
+በፍቅር እንኑር፤ በቃሉ እንደግፍ።<br>
+© 2026 Nekri Mother Word of Life Church
+</footer>
+
+<script>
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+window.scrollTo(0,0);
+}
+function sendPrayer(e){
+e.preventDefault();
+let name=document.getElementById('name').value.trim();
+let request=document.getElementById('request').value.trim();
+let message='የጸሎት ጥያቄ\nስም: '+name+'\nጥያቄ: '+request;
+window.open('https://m.me/61595532850351?ref='+encodeURIComponent(message),'_blank');
+}
+</script>
 </body>
 </html>
