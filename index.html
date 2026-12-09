@@ -325,7 +325,8 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
     const db = getFirestore(app);
-    window.registerMember = async function() {
+    
+window.registerMember = async function() {
   const firstName = document.getElementById("firstName").value.trim();
   const middleName = document.getElementById("middleName").value.trim();
   const phone = document.getElementById("registerPhone").value.trim();
@@ -352,16 +353,20 @@ const auth = getAuth(app);
   try {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
 
-    await userCredential.user.updateProfile?.({
-      displayName: firstName + " " + middleName
+    await setDoc(doc(db, "members", userCredential.user.uid), {
+      firstName: firstName,
+      middleName: middleName,
+      phone: phone,
+      email: email,
+      createdAt: serverTimestamp()
     });
 
     message.textContent = "በተሳካ ሁኔታ ተመዝግበዋል!";
+
   } catch (error) {
     message.textContent = "ስህተት፦ " + error.message;
   }
 };
-
 window.loginMember = async function() {
   const email = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
