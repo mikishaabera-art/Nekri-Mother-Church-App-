@@ -227,6 +227,26 @@ data-en="🙏 God is with us every day.">
      ▶️ YouTube Channel ይጎብኙ
   </a>
 </section>
+  <section id="auth" class="hidden">
+  <h2>👤 የአባላት መግቢያ / Member Login</h2>
+
+  <div class="auth-box">
+    <h3>📝 አዲስ አባል መመዝገቢያ</h3>
+    <input id="registerEmail" type="email" placeholder="Email Address">
+    <input id="registerPassword" type="password" placeholder="Password (ቢያንስ 6 ቁምፊ)">
+    <button class="action" onclick="registerMember()">Register</button>
+  </div>
+
+  <div class="auth-box">
+    <h3>🔐 የአባል መግቢያ</h3>
+    <input id="loginEmail" type="email" placeholder="Email Address">
+    <input id="loginPassword" type="password" placeholder="Password">
+    <button class="action" onclick="loginMember()">Login</button>
+    <button class="action" onclick="logoutMember()">Logout</button>
+  </div>
+
+  <p id="authMessage"></p>
+</section>
 </main>
 
 <footer>
