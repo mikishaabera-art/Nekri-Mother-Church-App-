@@ -319,12 +319,36 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
     window.registerMember = async function() {
+  const firstName = document.getElementById("firstName").value.trim();
+  const middleName = document.getElementById("middleName").value.trim();
+  const phone = document.getElementById("registerPhone").value.trim();
   const email = document.getElementById("registerEmail").value.trim();
   const password = document.getElementById("registerPassword").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
   const message = document.getElementById("authMessage");
 
+  if (!firstName || !middleName || !phone || !email || !password || !confirmPassword) {
+    message.textContent = "እባክዎ ሁሉንም ቦታ ይሙሉ።";
+    return;
+  }
+
+  if (password.length < 6) {
+    message.textContent = "Password ቢያንስ 6 ቁምፊ መሆን አለበት።";
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    message.textContent = "Password እና Confirm Password አይመሳሰሉም።";
+    return;
+  }
+
   try {
-    await createUserWithEmailAndPassword(auth, email, password);
+    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+
+    await userCredential.user.updateProfile?.({
+      displayName: firstName + " " + middleName
+    });
+
     message.textContent = "በተሳካ ሁኔታ ተመዝግበዋል!";
   } catch (error) {
     message.textContent = "ስህተት፦ " + error.message;
