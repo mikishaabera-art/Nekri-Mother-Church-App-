@@ -231,11 +231,22 @@ data-en="🙏 God is with us every day.">
   <h2>👤 የአባላት መግቢያ / Member Login</h2>
 
   <div class="auth-box">
-    <h3>📝 አዲስ አባል መመዝገቢያ</h3>
-    <input id="registerEmail" type="email" placeholder="Email Address">
-    <input id="registerPassword" type="password" placeholder="Password (ቢያንስ 6 ቁምፊ)">
-    <button class="action" onclick="registerMember()">Register</button>
-  </div>
+  <h3>📝 አዲስ አባል መመዝገቢያ</h3>
+
+  <input id="firstName" type="text" placeholder="First Name" required>
+
+  <input id="middleName" type="text" placeholder="Middle Name" required>
+
+  <input id="registerPhone" type="tel" placeholder="Phone Number (e.g. +2519...)" required>
+
+  <input id="registerEmail" type="email" placeholder="Email Address" required>
+
+  <input id="registerPassword" type="password" placeholder="Password (at least 6 characters)" required>
+
+  <input id="confirmPassword" type="password" placeholder="Confirm Password" required>
+
+  <button class="action" onclick="registerMember()">Create Account</button>
+</div>
 
   <div class="auth-box">
     <h3>🔐 የአባል መግቢያ</h3>
