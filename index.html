@@ -395,6 +395,24 @@ window.loginMember = async function() {
     message.textContent = "ስህተት፦ " + error.message;
   }
 };
+    window.forgotPassword = async function() {
+  const email = document.getElementById("loginEmail").value.trim();
+  const message = document.getElementById("authMessage");
+
+  if (!email) {
+    message.textContent = "እባክዎ Email Address ያስገቡ።";
+    return;
+  }
+
+  try {
+    await sendPasswordResetEmail(auth, email);
+    message.textContent =
+      "የPassword መቀየሪያ መመሪያ ወደ Emailዎ ተልኳል።";
+  } catch (error) {
+    message.textContent = "ስህተት፦ " + error.message;
+  }
+};
+    
 
 window.logoutMember = async function() {
   try {
