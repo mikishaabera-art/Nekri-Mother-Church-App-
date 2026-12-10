@@ -405,6 +405,37 @@ window.logoutMember = async function() {
     document.getElementById("authMessage").textContent = error.message;
   }
 };
+    onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    try {
+      const memberRef = doc(db, "members", user.uid);
+      const memberSnap = await getDoc(memberRef);
+
+      if (memberSnap.exists()) {
+        const member = memberSnap.data();
+
+        document.getElementById("dashboardName").textContent =
+          member.firstName + " " + member.middleName;
+
+        document.getElementById("dashboardPhone").textContent =
+          member.phone;
+
+        document.getElementById("dashboardEmail").textContent =
+          member.email;
+
+        show("memberDashboard");
+      }
+    } catch (error) {
+      console.error("Dashboard error:", error);
+    }
+  } else {
+    const dashboard = document.getElementById("memberDashboard");
+
+    if (dashboard && !dashboard.classList.contains("hidden")) {
+      show("auth");
+    }
+  }
+});
 
 console.log("Firebase Connected!");
 </script>
